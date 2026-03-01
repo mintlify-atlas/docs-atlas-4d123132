@@ -1,0 +1,149 @@
+{
+  "projectType": "infrastructure",
+  "projectName": "LIME EMR",
+  "projectDescription": "Light Modular EMR - OpenMRS 3 distribution for humanitarian healthcare operations by Doctors Without Borders (MSF)",
+  "theme": "aspen",
+  "primaryColor": "#0066CC",
+  "lightColor": "#4D94FF",
+  "darkColor": "#004999",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "architecture"
+            ]
+          },
+          {
+            "group": "Setup & Deployment",
+            "pages": [
+              "deployment/installation",
+              "deployment/docker-setup",
+              "deployment/https-ssl",
+              "deployment/multi-site-setup"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/overview",
+              "configuration/inheritance-model",
+              "configuration/openmrs-config",
+              "configuration/clinical-forms",
+              "configuration/address-hierarchy",
+              "configuration/openfn-workflows"
+            ]
+          },
+          {
+            "group": "Build System",
+            "pages": [
+              "build/maven-setup",
+              "build/build-process",
+              "build/bundled-docker",
+              "build/adding-new-site"
+            ]
+          },
+          {
+            "group": "Operations",
+            "pages": [
+              "operations/backup-restore",
+              "operations/monitoring",
+              "operations/troubleshooting",
+              "operations/security"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "development/contributing",
+              "development/testing",
+              "development/form-development",
+              "development/customization"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Project Structure",
+            "pages": [
+              "reference/directory-structure",
+              "reference/distro-level",
+              "reference/country-level",
+              "reference/site-level"
+            ]
+          },
+          {
+            "group": "Configuration Files",
+            "pages": [
+              "reference/pom-xml",
+              "reference/docker-compose",
+              "reference/env-variables",
+              "reference/initializer-domains"
+            ]
+          },
+          {
+            "group": "CLI & Scripts",
+            "pages": [
+              "reference/maven-commands",
+              "reference/docker-scripts",
+              "reference/build-scripts"
+            ]
+          },
+          {
+            "group": "CI/CD",
+            "pages": [
+              "reference/github-actions",
+              "reference/workflows",
+              "reference/deployment-pipeline"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Sites",
+        "groups": [
+          {
+            "group": "Deployment Sites",
+            "pages": [
+              "sites/overview",
+              "sites/mosul-iraq",
+              "sites/matsapha-eswatini",
+              "sites/bunia-drc"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-site configuration inheritance (Distro → Country → Site)",
+    "75+ clinical forms for mental health, surgery, obstetrics, and infectious diseases",
+    "Docker Compose orchestration with OpenMRS, OpenFn, DHIS2 integration",
+    "Automated backups with Restic",
+    "HTTPS support via Traefik reverse proxy",
+    "Maven-based build system with GitHub Actions CI/CD",
+    "OpenFn Lightning workflows for OpenMRS ↔ DHIS2 data synchronization",
+    "Multilingual support (Arabic & English)",
+    "Role-based access control and data filtering",
+    "E2E testing with Playwright"
+  ],
+  "publicApiSurface": [
+    "./scripts/mvnw clean package - Build all distribution artifacts",
+    "./start-demo.sh - Start OpenMRS distribution with Docker",
+    "./start-with-sso.sh - Start with Keycloak OAuth2 SSO",
+    "./stop.sh - Stop all Docker containers",
+    "TRAEFIK=true ./start-demo.sh - Enable HTTPS with Traefik",
+    "mvnw package -Pbundled-docker - Build and push Docker images",
+    "mvnw package -Pproduction - Build with production tags",
+    "docker exec backup restic snapshots - List backup snapshots",
+    "docker exec backup restic restore <id> --target / - Restore from backup"
+  ]
+}
